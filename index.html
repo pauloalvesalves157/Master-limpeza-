@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Master Limpeza - Higienização de estofados a domicílio em Planaltina-GO e região. Sofás, colchões e bancos de veículos.">
+  <title>Master Limpeza | Higienização de Estofados</title>
+  <style>
+    :root{
+      --primary:#0b5ed7;
+      --dark:#071a33;
+      --light:#f4f8fc;
+      --white:#fff;
+      --text:#243447;
+      --green:#25d366;
+      --shadow:0 10px 30px rgba(7,26,51,.10);
+      --radius:18px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#fff;line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1120px,92%);margin:auto}
+    header{background:var(--dark);color:#fff;position:sticky;top:0;z-index:1000;box-shadow:0 3px 15px rgba(0,0,0,.15)}
+    .nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{display:flex;align-items:center}.logo img{height:54px;width:auto;display:block}.logo span{color:#48a3ff}
+    .logo span{color:#48a3ff}
+    nav{display:flex;gap:22px;align-items:center}
+    nav a{font-weight:700;font-size:14px;color:#fff}
+    nav a:hover{color:#63b0ff}
+    .menu{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+    .hero{background:linear-gradient(135deg,#071a33 0%,#0b5ed7 100%);color:#fff;padding:85px 0}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:45px;align-items:center}
+    .badge{display:inline-block;background:rgba(255,255,255,.14);padding:8px 14px;border-radius:30px;font-size:14px;font-weight:700;margin-bottom:18px}
+    h1{font-size:clamp(38px,6vw,64px);line-height:1.05;margin-bottom:20px}
+    .hero p{font-size:19px;max-width:650px;margin-bottom:28px;color:#e8f2ff}
+    .buttons{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:10px;font-weight:800;border:2px solid transparent;transition:.2s}
+    .btn-green{background:var(--green);color:#073b1d}
+    .btn-green:hover{transform:translateY(-2px);filter:brightness(1.05)}
+    .btn-light{background:#fff;color:var(--dark)}
+    .hero-card{background:#fff;color:var(--text);padding:30px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero-photo{width:100%;height:210px;object-fit:cover;border-radius:14px;margin-bottom:18px}.hero-card h3{font-size:24px;color:var(--dark);margin-bottom:15px}
+    .hero-card ul{list-style:none}
+    .hero-card li{padding:10px 0;border-bottom:1px solid #e9eef5}
+    .hero-card li:last-child{border:0}
+    section{padding:75px 0}
+    .section-title{text-align:center;margin-bottom:42px}
+    .section-title h2{font-size:38px;color:var(--dark);margin-bottom:10px}
+    .section-title p{max-width:680px;margin:auto;color:#617083}
+    .services{background:var(--light)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .card{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);border:1px solid #e7eef7}
+    .icon{font-size:40px;margin-bottom:12px}
+    .card h3{font-size:21px;color:var(--dark);margin-bottom:8px}
+    .card p{color:#64748b}
+    .highlight{background:var(--dark);color:#fff}
+    .highlight .section-title h2{color:#fff}
+    .highlight .section-title p{color:#d8e5f5}
+    .benefits{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:900px;margin:auto}
+    .benefit{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.08);padding:20px;border-radius:14px}
+    .benefit strong{display:block;font-size:18px;margin-bottom:4px}
+    .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .gallery-img{width:100%;height:320px;object-fit:cover;border-radius:16px;box-shadow:var(--shadow);border:1px solid #e7eef7}.photo-box{min-height:220px;border-radius:16px;background:linear-gradient(135deg,#dcecff,#f4f8fc);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#4b6683;font-weight:700;border:2px dashed #9bbce2}
+    .cta{background:linear-gradient(135deg,#0b5ed7,#0a83ff);color:#fff;text-align:center}
+    .cta h2{font-size:40px;line-height:1.15;margin-bottom:12px}
+    .cta p{font-size:18px;margin-bottom:25px}
+    .contact{background:#f8fafc}
+    .contact-box{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:stretch}
+    .contact-info,.contact-form{background:#fff;padding:30px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .contact-info h3,.contact-form h3{font-size:25px;color:var(--dark);margin-bottom:16px}
+    .contact-info p{margin:12px 0}
+    form{display:grid;gap:12px}
+    input,textarea,select{width:100%;padding:14px;border:1px solid #d5deea;border-radius:10px;font:inherit}
+    textarea{min-height:120px;resize:vertical}
+    footer{background:#041225;color:#cbd7e6;padding:28px 0;text-align:center}
+    footer strong{color:#fff}
+    .whatsapp-float{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 8px 25px rgba(0,0,0,.25);z-index:999}
+    .small{font-size:13px;color:#7890aa;margin-top:10px}
+    @media(max-width:850px){
+      nav{display:none;position:absolute;left:0;right:0;top:72px;background:var(--dark);padding:18px 5%;flex-direction:column;align-items:flex-start}
+      nav.open{display:flex}
+      .menu{display:block}
+      .hero-grid,.contact-box{grid-template-columns:1fr}
+      .grid,.photos{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:560px){
+      section{padding:55px 0}
+      .hero{padding:60px 0}
+      .grid,.photos,.benefits{grid-template-columns:1fr}
+      .section-title h2,.cta h2{font-size:31px}
+      h1{font-size:43px}
+      .hero p{font-size:17px}
+      .btn{width:100%}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#inicio" class="logo"><img src="logo-master-limpeza.png" alt="Master Limpeza"></a>
+    <button class="menu" onclick="toggleMenu()" aria-label="Abrir menu">☰</button>
+    <nav id="nav">
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#beneficios">Benefícios</a>
+      <a href="#fotos">Antes e Depois</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">📍 Planaltina-GO e região</span>
+        <h1>Seu estofado limpo, renovado e bem cuidado.</h1>
+        <p>Higienização de estofados com atendimento a domicílio. Cuidamos de sofás, colchões e bancos de veículos.</p>
+        <div class="buttons">
+          <a class="btn btn-green" href="https://wa.me/5561998094361?text=Olá!%20Gostaria%20de%20solicitar%20um%20orçamento%20com%20a%20Master%20Limpeza." target="_blank">📲 Solicitar orçamento</a>
+          <a class="btn btn-light" href="#servicos">Conhecer serviços</a>
+        </div>
+      </div>
+      <div class="hero-card"><img class="hero-photo" src="sofa-higienizacao.png" alt="Higienização de sofá pela Master Limpeza"><h3>Por que higienizar?</h3>
+        <ul>
+          <li>✨ Ajuda a renovar a aparência do estofado</li>
+          <li>🧼 Remove sujeiras acumuladas</li>
+          <li>🐶 Ajuda na remoção de pelos e odores</li>
+          <li>🏠 Atendimento no conforto da sua casa</li>
+          <li>📲 Orçamento rápido pelo WhatsApp</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="servicos">
+    <div class="container">
+      <div class="section-title">
+        <h2>Nossos Serviços</h2>
+        <p>Escolha o serviço que você precisa e fale conosco para receber seu orçamento.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon">🛋️</div>
+          <h3>Higienização de Sofás</h3>
+          <p>Limpeza e higienização para ajudar a recuperar a aparência e o conforto do seu sofá.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🛏️</div>
+          <h3>Higienização de Colchões</h3>
+          <p>Cuidados para remover sujeiras, odores e resíduos acumulados no colchão.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🚗</div>
+          <h3>Bancos de Veículos</h3>
+          <p>Higienização dos bancos e estofados do seu carro para deixar o interior mais limpo.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🐶</div>
+          <h3>Pelôs e Odores</h3>
+          <p>Atendimento especial para quem tem cães ou gatos e precisa cuidar dos estofados.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🏠</div>
+          <h3>Atendimento a Domicílio</h3>
+          <p>Você não precisa transportar seu sofá. Nossa equipe vai até você.</p>
+        </article>
+        <article class="card">
+          <div class="icon">💬</div>
+          <h3>Orçamento</h3>
+          <p>Envie fotos do estofado pelo WhatsApp e consulte as condições para o seu serviço.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="highlight" id="beneficios">
+    <div class="container">
+      <div class="section-title">
+        <h2>Por que escolher a Master Limpeza?</h2>
+        <p>Praticidade, cuidado e atendimento direto para você.</p>
+      </div>
+      <div class="benefits">
+        <div class="benefit"><div>✅</div><div><strong>Atendimento a domicílio</strong>Mais comodidade para você.</div></div>
+        <div class="benefit"><div>✅</div><div><strong>Orçamento pelo WhatsApp</strong>Envie fotos e fale diretamente conosco.</div></div>
+        <div class="benefit"><div>✅</div><div><strong>Atendimento local</strong>Planaltina-GO e região.</div></div>
+        <div class="benefit"><div>✅</div><div><strong>Cuidado com seu estofado</strong>O serviço é escolhido conforme o material e a necessidade.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fotos">
+    <div class="container">
+      <div class="section-title">
+        <h2>Antes e Depois</h2>
+        <p>Coloque aqui suas melhores fotos reais dos serviços realizados.</p>
+      </div>
+      <div class="photos">
+        <img class="gallery-img" src="sofa-higienizacao.png" alt="Sofá sendo higienizado">
+        <img class="gallery-img" src="master-limpeza-atendimento.png" alt="Master Limpeza - atendimento e higienização">
+        <img class="gallery-img" src="5-motivos-sofa.png" alt="Motivos para higienizar seu sofá">
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Seu sofá está precisando de uma limpeza?</h2>
+      <p>Fale com a Master Limpeza e solicite seu orçamento.</p>
+      <a class="btn btn-green" href="https://wa.me/5561998094361?text=Olá!%20Vi%20o%20site%20da%20Master%20Limpeza%20e%20quero%20um%20orçamento." target="_blank">📲 Falar pelo WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="contact" id="contato">
+    <div class="container">
+      <div class="section-title">
+        <h2>Entre em contato</h2>
+        <p>Preencha e clique em enviar. A mensagem será aberta diretamente no WhatsApp.</p>
+      </div>
+      <div class="contact-box">
+        <div class="contact-info">
+          <h3>Master Limpeza</h3>
+          <p>🧼 Higienização de estofados</p>
+          <p>🏠 Atendimento a domicílio</p>
+          <p>📍 Planaltina-GO e região</p>
+          <p>📱 <strong>(61) 99809-4361</strong></p>
+          <p class="small">Atendemos mediante agendamento.</p>
+        </div>
+        <div class="contact-form">
+          <h3>Solicite seu orçamento</h3>
+          <form onsubmit="sendWhatsApp(event)">
+            <input id="nome" type="text" placeholder="Seu nome" required>
+            <select id="servico" required>
+              <option value="">Escolha o serviço</option>
+              <option>Higienização de sofá</option>
+              <option>Higienização de colchão</option>
+              <option>Higienização de bancos de veículo</option>
+              <option>Outro serviço</option>
+            </select>
+            <textarea id="mensagem" placeholder="Conte um pouco sobre o serviço ou diga se pode enviar fotos." required></textarea>
+            <button class="btn btn-green" type="submit">Enviar pelo WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p><strong>MASTER LIMPEZA</strong> — Higienização de Estofados</p>
+    <p>Planaltina-GO e região • Atendimento a domicílio</p>
+    <p>WhatsApp: (61) 99809-4361</p>
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/5561998094361?text=Olá!%20Gostaria%20de%20um%20orçamento%20com%20a%20Master%20Limpeza." target="_blank" aria-label="WhatsApp">💬</a>
+
+<script>
+  function toggleMenu(){
+    document.getElementById('nav').classList.toggle('open');
+  }
+
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', () => document.getElementById('nav').classList.remove('open'));
+  });
+
+  function sendWhatsApp(event){
+    event.preventDefault();
+    const nome = document.getElementById('nome').value.trim();
+    const servico = document.getElementById('servico').value;
+    const mensagem = document.getElementById('mensagem').value.trim();
+
+    const texto =
+      `Olá! Meu nome é ${nome}.%0A%0A` +
+      `Gostaria de um orçamento para: ${servico}.%0A` +
+      `Mensagem: ${mensagem}%0A%0A` +
+      `Vi o site da Master Limpeza.`;
+
+    window.open(`https://wa.me/5561998094361?text=${texto}`, '_blank');
+  }
+</script>
+
+</body>
+</html>
